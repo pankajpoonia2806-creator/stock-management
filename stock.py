@@ -3,7 +3,20 @@ import sqlite3
 from database import save_product, get_products
 
 st.set_page_config(page_title="Inventory System")
+
+st.markdown("""
+    <style>
+    .stApp {
+        background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr4QHhpO4xPub5L3FbhW0INoFUj6-ZoVdXlMxJQFDPtm0Jzv63K9sb8lw&s=10");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    </style>
+""", unsafe_allow_html=True)
+st.info("Welcome")
+
 if "user_id" not in st.session_state:
+    name = st.text_input("Enter name")
     password = st.text_input("Password", type="password")
     passwords = st.secrets["passwords"]
 
@@ -21,6 +34,7 @@ saved_products = get_products(user_id)
 
 
 st.title("Inventory Management System")
+
 st.sidebar.title("Main Menu")
 
 choice = st.sidebar.radio(
@@ -42,8 +56,10 @@ if choice == "Add Product":
 
         if name == "":
             st.warning("Please enter product name")
+        
         elif any(row[0].lower() == name.lower() for row in saved_products):
             st.warning("Product already exists")
+        
         else:
             save_product(user_id, name, price, stock)
             st.success("Product added successfully!")
@@ -111,3 +127,31 @@ st.markdown("""
     }
     </style>
 """, unsafe_allow_html=True)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
