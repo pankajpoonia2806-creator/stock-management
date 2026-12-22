@@ -19,9 +19,7 @@ if "user_id" not in st.session_state:
 user_id = st.session_state.user_id
 saved_products = get_products(user_id)
 
-if st.sidebar.button("Logout"):
-    del st.session_state.user_id
-    st.rerun()
+
 st.title("Inventory Management System")
 st.sidebar.title("Main Menu")
 
@@ -90,6 +88,18 @@ elif choice == "Stock Alert":
                 st.success(f"{name} - Stock is Normal")
     else:
         st.info("No products available")
+if st.sidebar.button("Logout"):
+    del st.session_state.user_id
+    st.rerun()
+
+confirm = st.sidebar.checkbox("Delete all product")
+
+if st.sidebar.button("Reset", disabled=not confirm):
+    conn = sqlite3.connect("stock.db")
+    conn.execute("DELETE FROM products WHERE user_id = ?", (user_id,))
+    conn.commit()
+    conn.close()
+    st.rerun()
 
 st.markdown("""
     <style>
