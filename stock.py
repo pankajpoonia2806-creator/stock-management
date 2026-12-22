@@ -3,17 +3,25 @@ import sqlite3
 from database import save_product, get_products
 
 st.set_page_config(page_title="Inventory System")
-password = st.sidebar.text_input("Password", type="password")
+if "user_id" not in st.session_state:
+    password = st.text_input("Password", type="password")
+    passwords = st.secrets["passwords"]
 
-passwords = st.secrets["passwords"]
+    if st.button("Submit"):
+        if password in passwords:
+            st.session_state.user_id = passwords[password]
+            st.rerun()
+        else:
+            st.error("Wrong password")
 
-if password not in passwords:
-    st.info("Sidebar mein apna password daalein")
     st.stop()
 
-user_id = passwords[password]
+user_id = st.session_state.user_id
 saved_products = get_products(user_id)
 
+if st.sidebar.button("Logout"):
+    del st.session_state.user_id
+    st.rerun()
 st.title("Inventory Management System")
 st.sidebar.title("Main Menu")
 
