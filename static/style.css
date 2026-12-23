@@ -1,0 +1,159 @@
+
+.stApp {
+    background-image:
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVsUblWuQINwWFtS61yUBKIFLlDF7a1k5GAmgncDV-0g&s");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.stApp h1, .stApp h2, .stApp h3, .stApp p,
+.stApp label, .stApp input, .stApp button, .stApp table {
+    font-family: "Poppins", sans-serif;
+}
+
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3 {
+    color: #0B4A2F !important;
+    font-weight: 700;
+}
+
+[data-testid="stMain"] [data-testid="stMarkdownContainer"],
+[data-testid="stMain"] [data-testid="stWidgetLabel"] p {
+    color: #1F2937;
+}
+
+[data-testid="stWidgetLabel"] p {
+    font-weight: 600;
+}
+[data-testid="stForm"],
+[data-testid="stMetric"] {
+    background-color: white;
+    border: 1px solid #D6E4DC;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+[data-testid="stMetric"] {
+    border-top: 5px solid #FFB444;
+}
+
+[data-testid="stMetric"] * {
+    color: #1F2937 !important;
+}
+
+.stApp section[data-testid="stSidebar"] {
+    background-color: #126472;
+}
+
+.stApp section[data-testid="stSidebar"] h1,
+.stApp section[data-testid="stSidebar"] p,
+.stApp section[data-testid="stSidebar"] label {
+    color: white !important;
+}
+
+.stApp section[data-testid="stSidebar"] [role="radiogroup"] label {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.10);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.stApp section[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    transform: translateX(4px);
+}
+
+.stApp section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background-color: #FFB444;
+}
+
+.stApp section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {
+    color: black !important;
+    font-weight: 600;
+}
+
+.stApp section[data-testid="stSidebar"] button {
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid white;
+    border-radius: 10px;
+}
+
+.stApp section[data-testid="stSidebar"] button:hover {
+    background-color: rgba(255, 255, 255, 0.20);
+}
+
+.stApp section[data-testid="stSidebar"] button:disabled {
+    opacity: 0.45;
+}
+
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button {
+    background-color: #0B4A2F;
+    border: none;
+    border-radius: 10px;
+}
+
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button p {
+    color: white !important;
+    font-weight: 600;
+}
+
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button:hover {
+    background-color: #12704A;
+}
+
+.st-key-login_box [data-testid="stFormSubmitButton"] button {
+    background-color: #320b63a3 !important;
+}
+
+.st-key-login_box [data-testid="stFormSubmitButton"] button p {
+    color: black !important;
+}
+
+[data-testid="stAlert"] {
+    background-color: rgb(242, 242, 242);
+    border-radius: 10px;
+}
+
+[data-testid="stAlert"] p {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+[data-testid="stTable"] {
+    overflow-x: auto;
+}
+
+[data-testid="stTable"] table {
+    width: 100%;
+    background-color: white;
+    border-collapse: collapse;
+}
+
+[data-testid="stTable"] thead th {
+    background-color: #b3ccc1 !important;
+    color: white !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    padding: 14px !important;
+}
+
+[data-testid="stTable"] tbody th,
+[data-testid="stTable"] td {
+    color: #1F2937 !important;
+    padding: 12px !important;
+    text-align: center !important;
+}
+
+[data-testid="stTable"] tbody tr:nth-child(even) {
+    background-color: #E8F5EE;
+}
+
+[data-testid="stTable"] tbody tr:hover {
+    background-color: #FFF0D6;
+}
