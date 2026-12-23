@@ -16,7 +16,7 @@
 [data-testid="stMain"] h1,
 [data-testid="stMain"] h2,
 [data-testid="stMain"] h3 {
-    color: #00452a !important;
+    color: #030c08 !important;
     font-weight: 700;
 }
 
@@ -48,7 +48,7 @@
 
 
 .stApp section[data-testid="stSidebar"] {
-    background-color: #157399;
+    background-color: #006774;
 }
 
 .stApp section[data-testid="stSidebar"] h1,
@@ -96,6 +96,7 @@
     opacity: 0.45;
 }
 
+
 [data-testid="stMain"] [data-testid="stFormSubmitButton"] button {
     background-color: #0B4A2F;
     border: none;
@@ -120,17 +121,6 @@
 }
 
 
-[data-testid="stAlert"] {
-    background-color: white;
-    border-radius: 10px;
-}
-
-[data-testid="stAlert"] p {
-    color: #1F2937 !important;
-    font-weight: 500;
-}
-
-
 [data-testid="stTable"] {
     overflow-x: auto;
 }
@@ -138,12 +128,11 @@
 [data-testid="stTable"] table {
     width: 100%;
     background-color: white;
-    box-shadow: #1F2937;
-    border: thick;
+    border-collapse: collapse;
 }
 
 [data-testid="stTable"] thead th {
-    background-color: #799589 !important;
+    background-color: #c87d3c !important;
     color: white !important;
     font-weight: 600 !important;
     text-align: center !important;
@@ -207,4 +196,77 @@
     background-color: #F1F7F4 !important;
     color: #1F2937 !important;
     caret-color: #1F2937;
+}
+
+
+[data-testid="stAlertContainer"] {
+    border-radius: 10px;
+    border-left: 6px solid #2563EB;
+    background-color: #DBEAFE !important;
+}
+
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {
+    background-color: #FEF3C7 !important;
+    border-left-color: #D97706;
+}
+
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+    background-color: #FEE2E2 !important;
+    border-left-color: #DC2626;
+}
+
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {
+    background-color: #DCFCE7 !important;
+    border-left-color: #16A34A;
+}
+
+[data-testid="stAlertContainer"] p {
+    color: #111827 !important;
+    font-weight: 600;
+}
+
+
+.stApp [data-testid="stAlert"] {
+    background-color: #FEF3C7 !important;
+    border: 2px solid #D97706;
+    border-radius: 10px;
+}
+
+.stApp [data-testid="stAlert"] * {
+    background-color: transparent !important;
+    color: #111827 !important;
+    font-weight: 600;
+}
+
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentError"]) {
+    background-color: #FEE2E2 !important;
+    border-color: #DC2626;
+}
+
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) {
+    background-color: #DCFCE7 !important;
+    border-color: #16A34A;
+}
+
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) {
+    background-color: #DBEAFE !important;
+    border-color: #2563EB;
+}
+
+.stApp [data-testid="stTextInput"] div,
+.stApp [data-testid="stTextInput"] input,
+.stApp [data-testid="stTextInput"] button {
+    background-color: #F1F7F4 !important;
+}
+
+.stApp [data-testid="stTextInput"] input,
+.stApp [data-testid="stTextInput"] button,
+.stApp [data-testid="stTextInput"] svg {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827;
+}
+
+.stApp [data-testid="stTextInput"] [data-testid="stWidgetLabel"],
+.stApp [data-testid="stTextInput"] [data-testid="stWidgetLabel"] div {
+    background-color: transparent !important;
 }
