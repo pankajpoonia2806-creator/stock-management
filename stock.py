@@ -1,10 +1,12 @@
+import hashlib
+import os
 import sqlite3
 import streamlit as st
 
 from database import save_product, get_products
 
 LOW_STOCK = 5
-A = "stock.db"
+DB_FILE = "stock.db"
 
 st.set_page_config(page_title="Inventory System", page_icon="📦", layout="wide")
 
@@ -13,7 +15,8 @@ with open("static/style.css", encoding="utf-8") as f:
 
 
 def run_query(query, params):
-    conn = sqlite3.connect(A)
+    """Database me change karta hai aur connection band karta hai."""
+    conn = sqlite3.connect(DB_FILE)
     try:
         conn.execute(query, params)
         conn.commit()
@@ -25,33 +28,86 @@ def delete_all_products(user_id):
     run_query("DELETE FROM products WHERE user_id = ?", (user_id,))
     st.session_state.confirm_delete = False
     st.session_state.flash = "All products deleted"
+run_query(
+    "CREATE TABLE IF NOT EXISTS users ("
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+    "username TEXT UNIQUE, salt BLOB, password BLOB)",
+    (),
+)
+
+
+def hash_password(password, salt):
+    return hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 200_000)
+
+
+def find_user(username):
+    conn = sqlite3.connect(DB_FILE)
+    try:
+        return conn.execute(
+            "SELECT id, salt, password FROM users WHERE username = ?",
+            (username,),
+        ).fetchone()
+    finally:
+        conn.close()
+
+
+def start_session(row_id, username):
+    # 1000 joda hai taaki purane fixed user_id se takkar na ho
+    st.session_state.user_id = row_id + 1000
+    st.session_state.user_name = username
+    st.rerun()
 if "user_id" not in st.session_state:
     _, middle, _ = st.columns([1, 2, 1])
 
     with middle, st.container(key="login_box"):
         st.title("📦 Inventory System")
-        
-        with st.form("login"):
-            name = st.text_input("Name")
-            password = st.text_input("Password", type="password")
-            login = st.form_submit_button("Log in", use_container_width=True)
+        login_tab, register_tab = st.tabs(["Log in", "Register"])
 
-        if login:
-            passwords = st.secrets["passwords"]
+        with login_tab:
+            with st.form("login"):
+                name = st.text_input("Username").strip().lower()
+                password = st.text_input("Password", type="password")
+                login = st.form_submit_button("Log in", use_container_width=True)
 
-            if not name.strip():
-                st.warning("Please enter your name")
-            elif password in passwords:
-                st.session_state.user_id = passwords[password]
-                st.session_state.user_name = name.strip()
-                st.rerun()
-            else:
-                st.error("Wrong password")
+            if login:
+                user = find_user(name)
+
+                if user and hash_password(password, user[1]) == user[2]:
+                    start_session(user[0], name)
+                else:
+                    st.error("Wrong username or password")
+
+        with register_tab:
+            with st.form("register"):
+                new_name = st.text_input("Choose a username").strip().lower()
+                new_password = st.text_input("Choose a password", type="password")
+                again = st.text_input("Confirm password", type="password")
+                register = st.form_submit_button(
+                    "Create account", use_container_width=True
+                )
+
+            if register:
+                if not new_name:
+                    st.warning("Please enter a username")
+                elif len(new_password) < 6:
+                    st.warning("Password must be at least 6 characters")
+                elif new_password != again:
+                    st.warning("Passwords do not match")
+                elif find_user(new_name):
+                    st.warning("Username already taken")
+                else:
+                    salt = os.urandom(16)
+                    run_query(
+                        "INSERT INTO users (username, salt, password) VALUES (?, ?, ?)",
+                        (new_name, salt, hash_password(new_password, salt)),
+                    )
+                    start_session(find_user(new_name)[0], new_name)
 
     st.stop()
 
 user_id = st.session_state.user_id
 saved_products = get_products(user_id)
+
 st.sidebar.title("Main Menu")
 st.sidebar.write(f"👋 Welcome, {st.session_state.get('user_name', 'User')}")
 
@@ -79,14 +135,18 @@ st.sidebar.button(
     on_click=delete_all_products,
     args=(user_id,),
 )
+
 st.title("Inventory Management System")
+
+if "flash" in st.session_state:
+    st.success(st.session_state.pop("flash"))
 
 if choice == "📋 Inventory":
     st.header("Inventory")
 
     if saved_products:
-        total_value = sum(price * stock for stock, price, stock in saved_products)
-        low_count = sum(stock < LOW_STOCK for name, price, stock in saved_products)
+        total_value = sum(price * stock for _, price, stock in saved_products)
+        low_count = sum(stock < LOW_STOCK for _, _, stock in saved_products)
 
         col1, col2, col3 = st.columns(3)
         col1.metric("Total products", len(saved_products))
@@ -176,7 +236,7 @@ elif choice == "💰 Product Prices":
 elif choice == "⚠️ Stock Alert":
     st.header("Stock Alert")
 
-    low = [(name, stock) for name, name, stock in saved_products if stock < LOW_STOCK]
+    low = [(name, stock) for name, _, stock in saved_products if stock < LOW_STOCK]
 
     if not saved_products:
         st.info("No products available")
