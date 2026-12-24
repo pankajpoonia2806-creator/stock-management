@@ -52,8 +52,7 @@ def find_user(username):
 
 
 def start_session(row_id, username):
-    # 1000 joda hai taaki purane fixed user_id se takkar na ho
-    st.session_state.user_id = row_id + 1000
+    st.session_state.user_id = row_id 
     st.session_state.user_name = username
     st.rerun()
 if "user_id" not in st.session_state:
