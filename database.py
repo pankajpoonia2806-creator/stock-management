@@ -3,13 +3,16 @@ import sqlite3
 def create_table():
     conn = sqlite3.connect("stock.db")
 
+    conn.execute("PRAGMA foreign_keys = ON")
+
     conn.execute("""
         CREATE TABLE IF NOT EXISTS products (
-            id INTEGER PRIMARY KEY,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
             name TEXT NOT NULL,
             price REAL NOT NULL,
-            stock INTEGER NOT NULL
+            stock INTEGER NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users(id)
         )
     """)
 
